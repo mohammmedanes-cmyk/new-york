@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New York Campus — Student Online Study App</title>
+  <link rel="manifest" href="/student-assets/manifest.json" />
+  <link rel="stylesheet" href="/shared-assets/styles.css" />
+</head>
+<body class="theme-student">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">NY</div>
+      <span>New York Campus • Student App</span>
+      <span class="usa-flag-badge" title="United States of America">
+        <svg class="usa-flag-svg" viewBox="0 0 741 390" xmlns="http://www.w3.org/2000/svg" aria-label="USA Flag">
+          <rect width="741" height="390" fill="#b31942"/>
+          <path d="M0,45H741M0,105H741M0,165H741M0,225H741M0,285H741M0,345H741" stroke="#fff" stroke-width="30"/>
+          <rect width="296.4" height="210" fill="#0a3161"/>
+          <g fill="#fff">
+            <circle cx="25" cy="21" r="7"/><circle cx="74" cy="21" r="7"/><circle cx="123" cy="21" r="7"/><circle cx="172" cy="21" r="7"/><circle cx="221" cy="21" r="7"/><circle cx="270" cy="21" r="7"/>
+            <circle cx="49" cy="42" r="7"/><circle cx="98" cy="42" r="7"/><circle cx="148" cy="42" r="7"/><circle cx="197" cy="42" r="7"/><circle cx="246" cy="42" r="7"/>
+            <circle cx="25" cy="63" r="7"/><circle cx="74" cy="63" r="7"/><circle cx="123" cy="63" r="7"/><circle cx="172" cy="63" r="7"/><circle cx="221" cy="63" r="7"/><circle cx="270" cy="63" r="7"/>
+            <circle cx="49" cy="84" r="7"/><circle cx="98" cy="84" r="7"/><circle cx="148" cy="84" r="7"/><circle cx="197" cy="84" r="7"/><circle cx="246" cy="84" r="7"/>
+            <circle cx="25" cy="105" r="7"/><circle cx="74" cy="105" r="7"/><circle cx="123" cy="105" r="7"/><circle cx="172" cy="105" r="7"/><circle cx="221" cy="105" r="7"/><circle cx="270" cy="105" r="7"/>
+            <circle cx="49" cy="126" r="7"/><circle cx="98" cy="126" r="7"/><circle cx="148" cy="126" r="7"/><circle cx="197" cy="126" r="7"/><circle cx="246" cy="126" r="7"/>
+            <circle cx="25" cy="147" r="7"/><circle cx="74" cy="147" r="7"/><circle cx="123" cy="147" r="7"/><circle cx="172" cy="147" r="7"/><circle cx="221" cy="147" r="7"/><circle cx="270" cy="147" r="7"/>
+            <circle cx="49" cy="168" r="7"/><circle cx="98" cy="168" r="7"/><circle cx="148" cy="168" r="7"/><circle cx="197" cy="168" r="7"/><circle cx="246" cy="168" r="7"/>
+            <circle cx="25" cy="189" r="7"/><circle cx="74" cy="189" r="7"/><circle cx="123" cy="189" r="7"/><circle cx="172" cy="189" r="7"/><circle cx="221" cy="189" r="7"/><circle cx="270" cy="189" r="7"/>
+          </g>
+        </svg>
+        <span>USA</span>
+      </span>
+    </div>
+    <div class="topbar-actions">
+      <a href="/" class="btn btn-secondary btn-sm">All Portals</a>
+      <span id="student-nav-pill" class="pill hidden"></span>
+      <button id="student-logout-btn" class="btn btn-secondary btn-sm hidden">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- Auth Section -->
+  <main id="student-auth-view" class="container-narrow">
+    <div style="text-align:center; margin-bottom:1.1rem;">
+      <div class="usa-flag-hero" style="margin-bottom:0.35rem;">
+        <svg class="usa-flag-lg" viewBox="0 0 741 390" xmlns="http://www.w3.org/2000/svg" aria-label="United States Flag">
+          <rect width="741" height="390" fill="#b31942"/>
+          <path d="M0,45H741M0,105H741M0,165H741M0,225H741M0,285H741M0,345H741" stroke="#fff" stroke-width="30"/>
+          <rect width="296.4" height="210" fill="#0a3161"/>
+          <g fill="#fff">
+            <circle cx="25" cy="21" r="7"/><circle cx="74" cy="21" r="7"/><circle cx="123" cy="21" r="7"/><circle cx="172" cy="21" r="7"/><circle cx="221" cy="21" r="7"/><circle cx="270" cy="21" r="7"/>
+            <circle cx="49" cy="42" r="7"/><circle cx="98" cy="42" r="7"/><circle cx="148" cy="42" r="7"/><circle cx="197" cy="42" r="7"/><circle cx="246" cy="42" r="7"/>
+            <circle cx="25" cy="63" r="7"/><circle cx="74" cy="63" r="7"/><circle cx="123" cy="63" r="7"/><circle cx="172" cy="63" r="7"/><circle cx="221" cy="63" r="7"/><circle cx="270" cy="63" r="7"/>
+            <circle cx="49" cy="84" r="7"/><circle cx="98" cy="84" r="7"/><circle cx="148" cy="84" r="7"/><circle cx="197" cy="84" r="7"/><circle cx="246" cy="84" r="7"/>
+            <circle cx="25" cy="105" r="7"/><circle cx="74" cy="105" r="7"/><circle cx="123" cy="105" r="7"/><circle cx="172" cy="105" r="7"/><circle cx="221" cy="105" r="7"/><circle cx="270" cy="105" r="7"/>
+            <circle cx="49" cy="126" r="7"/><circle cx="98" cy="126" r="7"/><circle cx="148" cy="126" r="7"/><circle cx="197" cy="126" r="7"/><circle cx="246" cy="126" r="7"/>
+            <circle cx="25" cy="147" r="7"/><circle cx="74" cy="147" r="7"/><circle cx="123" cy="147" r="7"/><circle cx="172" cy="147" r="7"/><circle cx="221" cy="147" r="7"/><circle cx="270" cy="147" r="7"/>
+            <circle cx="49" cy="168" r="7"/><circle cx="98" cy="168" r="7"/><circle cx="148" cy="168" r="7"/><circle cx="197" cy="168" r="7"/><circle cx="246" cy="168" r="7"/>
+            <circle cx="25" cy="189" r="7"/><circle cx="74" cy="189" r="7"/><circle cx="123" cy="189" r="7"/><circle cx="172" cy="189" r="7"/><circle cx="221" cy="189" r="7"/><circle cx="270" cy="189" r="7"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tabs">
+        <button id="tab-student-login" class="tab-btn active" type="button">Student Sign In</button>
+        <button id="tab-student-register" class="tab-btn" type="button">Create Student Account</button>
+      </div>
+
+      <form id="student-login-form" class="list-stack">
+        <div class="field">
+          <label for="st-login-email">Email</label>
+          <input id="st-login-email" type="email" required placeholder="student@nycampus.edu" />
+        </div>
+        <div class="field">
+          <label for="st-login-password">Password</label>
+          <input id="st-login-password" type="password" required placeholder="Your password" />
+        </div>
+        <button class="btn btn-primary" type="submit">Sign In to Study</button>
+      </form>
+
+      <form id="student-register-form" class="form-grid hidden">
+        <div class="field">
+          <label for="st-reg-last">Last Name *</label>
+          <input id="st-reg-last" type="text" required placeholder="e.g. Benali" />
+        </div>
+        <div class="field">
+          <label for="st-reg-first">First Name *</label>
+          <input id="st-reg-first" type="text" required placeholder="e.g. Amina" />
+        </div>
+        <div class="field">
+          <label for="st-reg-classroom">Classroom *</label>
+          <select id="st-reg-classroom" required></select>
+        </div>
+        <div class="field">
+          <label for="st-reg-speciality">Speciality *</label>
+          <select id="st-reg-speciality" required></select>
+        </div>
+        <div class="field">
+          <label for="st-reg-dob">Date of Birth *</label>
+          <input id="st-reg-dob" type="date" required />
+        </div>
+        <div class="field">
+          <label for="st-reg-pob">Place of Birth *</label>
+          <input id="st-reg-pob" type="text" required placeholder="e.g. New York" />
+        </div>
+        <div class="field">
+          <label for="st-reg-email">Email *</label>
+          <input id="st-reg-email" type="email" required placeholder="student@nycampus.edu" />
+        </div>
+        <div class="field">
+          <label for="st-reg-password">Password (min 6 chars) *</label>
+          <input id="st-reg-password" type="password" required minlength="6" placeholder="Create password" />
+        </div>
+        <div class="full">
+          <button class="btn btn-primary" style="width:100%;" type="submit">Create Student Account &amp; Enter</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Dashboard Section -->
+  <main id="student-app-view" class="container hidden">
+    <section id="student-dashboard-panel">
+      <div class="card" style="margin-bottom: 1.25rem;">
+        <div class="row-between">
+          <div>
+            <h2 id="st-welcome-name" style="margin: 0 0 0.25rem;">Welcome</h2>
+            <p id="st-profile-meta" class="muted" style="margin: 0; font-size: 0.9rem;"></p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button id="st-filter-mine" class="btn btn-primary btn-sm" type="button">My Class &amp; Speciality</button>
+            <button id="st-filter-all" class="btn btn-secondary btn-sm" type="button">All Sessions</button>
+            <button id="st-refresh-sessions" class="btn btn-secondary btn-sm" type="button">Refresh</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="student-sessions-grid" class="grid-3"></div>
+    </section>
+
+    <!-- Live Classroom View -->
+    <section id="student-room-panel" class="hidden">
+      <div class="row-between" style="margin-bottom: 1rem;">
+        <div>
+          <button id="st-leave-room-btn" class="btn btn-secondary btn-sm" type="button">← Back to Sessions</button>
+          <h2 id="st-room-title" style="margin: 0.5rem 0 0.15rem;">Live Class</h2>
+          <div id="st-room-meta" class="muted" style="font-size: 0.88rem;"></div>
+        </div>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <span id="st-room-live-badge" class="pill pill-live hidden">LIVE</span>
+          <span id="st-room-viewers-pill" class="pill">0 watching</span>
+        </div>
+      </div>
+
+      <div class="classroom-layout">
+        <div>
+          <div class="video-stage">
+            <video id="st-remote-video" autoplay playsinline controls></video>
+            <div id="st-video-overlay" class="video-overlay-msg">
+              <strong id="st-video-status-title">Connecting to classroom...</strong>
+              <span id="st-video-status-sub">Waiting for teacher's live camera stream.</span>
+            </div>
+          </div>
+          <div class="controls-bar">
+            <button id="st-raise-hand-btn" class="btn btn-secondary" type="button">✋ Raise Hand</button>
+            <button id="st-reconnect-stream-btn" class="btn btn-secondary" type="button">↻ Reconnect Stream</button>
+            <button id="st-unmute-btn" class="btn btn-primary hidden" type="button">🔊 Enable Audio</button>
+          </div>
+
+          <div class="card" style="margin-top: 1.25rem;">
+            <h3 style="margin: 0 0 0.75rem;">Study Materials &amp; Notes</h3>
+            <div id="st-materials-list" class="list-stack"></div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h3 style="margin: 0 0 0.75rem;">Live Classroom Chat</h3>
+          <div class="chat-box">
+            <div id="st-chat-messages" class="chat-messages"></div>
+            <form id="st-chat-form" class="chat-form">
+              <input id="st-chat-input" type="text" placeholder="Ask a question..." maxlength="1000" required />
+              <button class="btn btn-primary btn-sm" type="submit">Send</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="/shared-assets/common.js"></script>
+  <script src="/student-assets/student.js"></script>
+</body>
+</html>

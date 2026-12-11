@@ -1,0 +1,8 @@
+{
+  "name": "New York Campus — Student App",
+  "short_name": "NYC Student",
+  "start_url": "/student",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0284c7"
+}
